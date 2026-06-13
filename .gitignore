@@ -1,0 +1,7 @@
+
+# FVM Version Cache
+.fvm/
+
+# Personal Claude Code files (not team-shared)
+CLAUDE.local.md
+.claude/settings.local.json

@@ -1,0 +1,316 @@
+# Task: Membuat ISSUE-1.md untuk Form Inspeksi Kendaraan Leasing
+
+## Context
+
+Project ini adalah aplikasi Flutter sederhana bernama `app_leasing`.
+
+Target fitur yang akan dibuat adalah halaman **Form Inspeksi Kendaraan** yang digunakan oleh surveyor untuk mendokumentasikan kondisi kendaraan di lokasi debitur.
+
+Dokumen yang harus dibuat adalah:
+
+```text
+app_leasing/documents/issue/ISSUE-1.md
+```
+
+Dokumen issue tersebut akan digunakan oleh Junior Programmer atau AI Agent sebagai panduan implementasi.
+
+---
+
+## Aturan Utama
+
+### Scope
+
+Fokus hanya pada 1 halaman form inspeksi kendaraan.
+
+Tidak perlu membuat flow aplikasi yang kompleks, dashboard, login, routing bertingkat, atau arsitektur enterprise.
+
+### State Management
+
+WAJIB menggunakan:
+
+```text
+setState()
+```
+
+JANGAN menggunakan:
+
+* Provider
+* Riverpod
+* Bloc
+* Cubit
+* MobX
+* GetX
+* Redux
+* State management lainnya
+
+Karena kebutuhan aplikasi masih sederhana dan hanya terdiri dari satu form.
+
+### Struktur Project
+
+Buat sesederhana mungkin.
+
+Tidak perlu membuat banyak folder maupun banyak layer.
+
+Namun untuk meningkatkan keterbacaan kode diperbolehkan membuat beberapa widget terpisah seperti:
+
+* Custom Text Field
+* Signature Widget
+* Photo Picker Widget
+* Camera Service
+
+Selama tetap sederhana dan mudah dipahami oleh Junior Programmer.
+
+---
+
+## Fitur Form Inspeksi Kendaraan
+
+Form harus memiliki field berikut:
+
+### Informasi Kendaraan
+
+* Nomor Polisi
+
+  * TextFormField
+  * Format plat nomor Indonesia
+  * Contoh:
+
+    * B 1234 ABC
+    * D 4321 XY
+
+### Dokumentasi Foto
+
+Foto wajib diambil menggunakan kamera.
+
+Tidak boleh memilih dari galeri.
+
+Foto yang wajib tersedia:
+
+* Foto Depan
+* Foto Belakang
+* Foto Kiri
+* Foto Kanan
+* Foto Speedometer
+
+Masing-masing foto harus menyimpan metadata:
+
+* Latitude
+* Longitude
+* Timestamp
+* Nama Surveyor
+
+Watermark GPS dan waktu perlu ditampilkan pada hasil foto.
+
+### Kondisi Kendaraan
+
+Kondisi Eksterior:
+
+* Baik
+* Lecet Ringan
+* Rusak
+* Sangat Rusak
+
+Kondisi Mesin:
+
+* Hidup Normal
+* Hidup Tidak Normal
+* Mati
+
+### Kilometer
+
+* Input angka saja
+* Tidak boleh nol
+* Tidak boleh negatif
+
+### Lokasi Kendaraan
+
+* GPS otomatis dari perangkat
+* Field alamat/keterangan lokasi tambahan
+
+### Status Kendaraan
+
+Kendaraan Bisa Dipindahkan:
+
+* Ya
+* Tidak
+
+Jika memilih Tidak:
+
+* Alasan wajib diisi
+* Minimal 30 karakter
+
+### Catatan Tambahan
+
+* Optional
+
+### Tanda Tangan Digital
+
+* Canvas sederhana
+* User dapat menggambar tanda tangan menggunakan jari
+* Tanda tangan wajib tersedia sebelum submit
+
+---
+
+## Validasi Form
+
+Validasi minimum yang harus dibuat:
+
+### Foto
+
+Semua foto wajib tersedia:
+
+* Depan
+* Belakang
+* Kiri
+* Kanan
+* Speedometer
+
+### Nomor Polisi
+
+Harus sesuai format plat nomor Indonesia.
+
+### Kilometer
+
+Nilai:
+
+```text
+> 0
+```
+
+### Kendaraan Tidak Bisa Dipindahkan
+
+Jika memilih Tidak:
+
+* Alasan wajib diisi
+* Minimal 30 karakter
+
+### Tanda Tangan
+
+Wajib tersedia sebelum submit.
+
+---
+
+## Autosave
+
+Form harus memiliki fitur autosave sederhana.
+
+Tujuan:
+
+* Mencegah kehilangan data ketika aplikasi ditutup.
+* Mencegah kehilangan data ketika aplikasi crash.
+
+High level flow:
+
+```text
+User mengubah data
+        ↓
+Delay beberapa detik
+        ↓
+Autosave ke local storage
+```
+
+Autosave tidak perlu dilakukan setiap karakter diketik.
+
+Gunakan pendekatan sederhana dan efisien.
+
+---
+
+## Penyimpanan Offline
+
+Jika internet tidak tersedia:
+
+* Data tetap tersimpan lokal
+* Data tetap dapat dibuka kembali
+* Data siap dikirim ketika koneksi tersedia
+
+Tidak perlu membuat mekanisme sinkronisasi yang kompleks.
+
+Cukup jelaskan pendekatan sederhana yang mudah diimplementasikan.
+
+---
+
+## Kompresi Foto
+
+Sebelum upload:
+
+* Foto perlu dikompresi
+
+Tujuan:
+
+* Mengurangi ukuran upload
+* Mengurangi penggunaan RAM
+* Mempercepat proses pengiriman data
+
+Issue cukup menjelaskan kebutuhan dan tujuan kompresi tanpa detail implementasi.
+
+---
+
+## Performa
+
+Target perangkat:
+
+```text
+RAM 2 GB
+```
+
+Issue perlu memberikan arahan umum:
+
+* Hindari menyimpan banyak foto resolusi tinggi di memory
+* Gunakan thumbnail ketika preview
+* Lakukan kompresi sebelum upload
+* Hindari proses berat yang tidak diperlukan
+
+Tidak perlu membahas optimasi tingkat lanjut.
+
+---
+
+## Verifikasi Debitur
+
+Tambahkan catatan pada issue bahwa perlu ada mekanisme sederhana untuk memastikan kendaraan benar berada di lokasi debitur.
+
+Contoh pendekatan yang dapat disebutkan:
+
+* Foto kendaraan di lokasi
+* Foto kendaraan bersama debitur
+* Foto identitas pendukung jika diperlukan
+
+Tidak perlu implementasi face recognition atau AI.
+
+---
+
+## Fake GPS
+
+Tambahkan section rekomendasi.
+
+Tidak perlu implementasi penuh.
+
+Cukup tuliskan beberapa saran:
+
+* Deteksi mock location jika tersedia
+* Simpan nilai accuracy GPS
+* Simpan timestamp pengambilan foto
+* Tandai data yang mencurigakan untuk proses audit
+
+---
+
+## Output Yang Diharapkan
+
+Claude Code harus menghasilkan file:
+
+```text
+app_leasing/documents/issue/ISSUE-1.md
+```
+
+Dengan format issue yang mudah dipahami Junior Programmer.
+
+Isi issue harus:
+
+* High level
+* Fokus pada requirement
+* Fokus pada acceptance criteria
+* Fokus pada checklist pekerjaan
+
+Jangan menuliskan implementasi kode detail.
+
+Jangan membuat arsitektur yang kompleks.
+
+Jangan menggunakan state management selain setState.
