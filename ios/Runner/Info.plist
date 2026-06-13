@@ -2,6 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Dibutuhkan untuk mengambil foto kendaraan inspeksi.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Dibutuhkan untuk mencatat koordinat GPS lokasi kendaraan.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>Dibutuhkan untuk mencatat koordinat GPS lokasi kendaraan.</string>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>

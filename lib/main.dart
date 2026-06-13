@@ -1,19 +1,24 @@
 import 'package:flutter/material.dart';
 
+import 'inspection_form_screen.dart';
+
 void main() {
-  runApp(const MyApp());
+  runApp(const AppLeasing());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class AppLeasing extends StatelessWidget {
+  const AppLeasing({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: const Text('Hello World'),
+      title: 'Inspeksi Kendaraan',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue.shade800),
+        useMaterial3: true,
+      ),
+      home: const InspectionFormScreen(),
     );
   }
 }
